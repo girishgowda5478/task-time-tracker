@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
+import type { DatabaseSync as SqliteDatabaseSync, SQLInputValue } from 'node:sqlite';
 import { Pool, type PoolClient } from 'pg';
 
 export interface DbClient {
@@ -30,15 +30,11 @@ function toSqliteQuery(sql: string, params: unknown[] = []): { sql: string; para
 
 class SqliteDbClient implements DbClient {
   readonly dialect = 'sqlite' as const;
-  private readonly db: DatabaseSync;
+  private readonly db: SqliteDatabaseSync;
   private inTransaction = false;
 
-  constructor(sqlitePath: string) {
-    if (sqlitePath !== ':memory:') {
-      const dir = path.dirname(path.resolve(sqlitePath));
-      fs.mkdirSync(dir, { recursive: true });
-    }
-    this.db = new DatabaseSync(sqlitePath);
+  constructor(db: SqliteDatabaseSync, sqlitePath: string) {
+    this.db = db;
     this.db.exec('PRAGMA foreign_keys = ON;');
     if (sqlitePath !== ':memory:') {
       this.db.exec('PRAGMA journal_mode = WAL;');
@@ -151,7 +147,10 @@ class PostgresClientWrapper implements DbClient {
   }
 }
 
-export function createDbClient(options: { databaseUrl?: string; sqlitePath: string }): DbClient {
+export async function createDbClient(options: {
+  databaseUrl?: string;
+  sqlitePath: string;
+}): Promise<DbClient> {
   if (options.databaseUrl) {
     const useSsl =
       !options.databaseUrl.includes('localhost') && !options.databaseUrl.includes('127.0.0.1');
@@ -161,5 +160,12 @@ export function createDbClient(options: { databaseUrl?: string; sqlitePath: stri
     });
     return new PostgresClientWrapper(pool, pool);
   }
-  return new SqliteDbClient(options.sqlitePath);
+
+  if (options.sqlitePath !== ':memory:') {
+    const dir = path.dirname(path.resolve(options.sqlitePath));
+    fs.mkdirSync(dir, { recursive: true });
+  }
+  const { DatabaseSync } = await import('node:sqlite');
+  const db = new DatabaseSync(options.sqlitePath);
+  return new SqliteDbClient(db, options.sqlitePath);
 }

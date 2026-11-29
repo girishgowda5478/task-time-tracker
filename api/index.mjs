@@ -10,7 +10,7 @@ async function getApp() {
   if (!appPromise) {
     appPromise = (async () => {
       const env = loadEnv();
-      const db = createDbClient({
+      const db = await createDbClient({
         databaseUrl: env.databaseUrl,
         sqlitePath: env.sqlitePath,
       });

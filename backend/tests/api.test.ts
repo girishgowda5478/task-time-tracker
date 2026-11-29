@@ -22,7 +22,7 @@ describe('TaskFlow REST API', () => {
   let app: ReturnType<typeof createApp>;
 
   before(async () => {
-    db = createDbClient({ sqlitePath: ':memory:' });
+    db = await createDbClient({ sqlitePath: ':memory:' });
     await initializeSchema(db);
     app = createApp(db, testEnv);
   });

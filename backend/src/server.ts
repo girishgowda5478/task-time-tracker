@@ -6,7 +6,7 @@ import { seedDemoUser } from './db/seed.js';
 
 async function bootstrap() {
   const env = loadEnv();
-  const db = createDbClient({
+  const db = await createDbClient({
     databaseUrl: env.databaseUrl,
     sqlitePath: env.sqlitePath,
   });
