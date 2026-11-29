@@ -8,5 +8,6 @@ build/
 *.db-wal
 *.sqlite
 coverage/
+*.tsbuildinfo
 .DS_Store
 Thumbs.db
