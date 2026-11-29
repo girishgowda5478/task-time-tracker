@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/api/client.ts","./src/components/activetimerbanner.tsx","./src/components/authview.tsx","./src/components/dailysummaryview.tsx","./src/components/taskcaptureform.tsx","./src/components/taskcard.tsx","./src/components/timelogsview.tsx","./src/hooks/usenow.ts","./src/types/api.ts","./src/utils/format.ts"],"version":"5.9.3"}
