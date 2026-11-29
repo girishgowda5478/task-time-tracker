@@ -1,0 +1,25 @@
+{
+  "name": "task-time-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack Task and Time Tracking App with AI task enhancement, real-time timer, and daily productivity summary",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c blue,green \"npm --workspace=backend run dev\" \"npm --workspace=frontend run dev\"",
+    "dev:backend": "npm --workspace=backend run dev",
+    "dev:frontend": "npm --workspace=frontend run dev",
+    "build": "npm --workspace=frontend run build && npm --workspace=backend run build",
+    "start": "npm --workspace=backend run start",
+    "test": "npm --workspace=backend run test",
+    "typecheck": "npm --workspace=backend run typecheck && npm --workspace=frontend run typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
