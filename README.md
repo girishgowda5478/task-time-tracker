@@ -138,13 +138,25 @@ npm test
 
 ## Deployment
 
-### Option A: Render (using `render.yaml`)
+### Option A: Vercel (Full-Stack via `vercel.json` + `api/index.mjs`)
+1. Push this repository to GitHub.
+2. Create a free PostgreSQL database (for example on [Neon](https://neon.tech/) or [Supabase](https://supabase.com/)) and copy its connection string. *(Recommended so tasks and time logs persist across serverless cold starts.)*
+3. In the [Vercel Dashboard](https://vercel.com/new), import your GitHub repository.
+4. Keep the root directory as `.` — Vercel automatically uses `vercel.json` (`npm run build`, output `frontend/dist`, serverless API at `api/index.mjs`).
+5. Set Environment Variables in Vercel:
+   - `JWT_SECRET`: a random string (at least 32 characters)
+   - `DATABASE_URL`: your PostgreSQL connection string
+   - `SEED_DEMO_USER`: `true`
+   - *(Optional)* `GEMINI_API_KEY` or `OPENAI_API_KEY`
+6. Click **Deploy** and copy the generated `https://<your-app>.vercel.app` link into the Live Demo section above.
+
+### Option B: Render (using `render.yaml`)
 1. Push this repository to GitHub.
 2. In the [Render Dashboard](https://dashboard.render.com/), choose **New + -> Blueprint** and select your repository.
 3. Render automatically reads `render.yaml`, builds frontend + backend, generates `JWT_SECRET`, and exposes `/api/health`.
 4. *(Recommended for persistent storage across redeploys)*: Provision a free PostgreSQL database (Render Postgres, Neon, or Supabase) and set `DATABASE_URL` in the service's Environment tab.
 
-### Option B: Docker
+### Option C: Docker
 ```bash
 docker build -t taskflow-app .
 docker run -p 4000:4000 -e JWT_SECRET="your-production-secret-32chars" taskflow-app

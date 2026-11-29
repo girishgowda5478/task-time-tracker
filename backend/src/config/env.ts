@@ -35,6 +35,8 @@ export function loadEnv(): EnvConfig {
     .map((o) => o.trim())
     .filter(Boolean);
 
+  const defaultSqlitePath = process.env.VERCEL ? '/tmp/taskflow.db' : './data/app.db';
+
   return {
     port: Number(process.env.PORT ?? 4000),
     nodeEnv,
@@ -42,7 +44,7 @@ export function loadEnv(): EnvConfig {
     jwtSecret,
     jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '7d',
     databaseUrl: process.env.DATABASE_URL?.trim() || undefined,
-    sqlitePath: process.env.SQLITE_PATH?.trim() || './data/app.db',
+    sqlitePath: process.env.SQLITE_PATH?.trim() || defaultSqlitePath,
     clientOrigins,
     geminiApiKey: process.env.GEMINI_API_KEY?.trim() || undefined,
     openaiApiKey: process.env.OPENAI_API_KEY?.trim() || undefined,
